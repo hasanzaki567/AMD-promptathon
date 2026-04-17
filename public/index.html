@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ShopSense AI - Intelligent Retail Assistant powered by Google Gemini" />
+  <title>ShopSense AI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; color: #1a1a2e; min-height: 100vh; }
+    header { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem 2rem; text-align: center; }
+    header h1 { font-size: 2rem; letter-spacing: 1px; }
+    header p { opacity: 0.85; margin-top: 0.25rem; }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 640px) { main { grid-template-columns: 1fr; } }
+    .card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #667eea; display: flex; align-items: center; gap: 0.5rem; }
+    label { font-size: 0.85rem; font-weight: 600; display: block; margin: 0.75rem 0 0.25rem; color: #444; }
+    input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1.5px solid #ddd; border-radius: 8px; font-size: 0.9rem; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #667eea; }
+    button { margin-top: 1rem; width: 100%; padding: 0.75rem; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
+    button:hover { opacity: 0.88; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .result { margin-top: 1rem; padding: 0.75rem; background: #f7f8ff; border-radius: 8px; font-size: 0.88rem; min-height: 3rem; border-left: 3px solid #667eea; white-space: pre-wrap; word-break: break-word; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-left: 0.5rem; }
+    .CRITICAL { background: #ffe0e0; color: #c0392b; }
+    .WARNING { background: #fff3cd; color: #856404; }
+    .status-bar { grid-column: 1 / -1; background: white; border-radius: 12px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .dot { width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; }
+    footer { text-align: center; padding: 2rem; color: #888; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛍️ ShopSense AI</h1>
+    <p>Intelligent Retail Assistant powered by Google Gemini</p>
+  </header>
+  <main>
+    <div class="status-bar">
+      <div class="dot" id="statusDot"></div>
+      <span id="statusText">Checking API status...</span>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Product Recommender</h2>
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">All</option>
+        <option value="phone">Phone</option>
+        <option value="laptop">Laptop</option>
+        <option value="headphones">Headphones</option>
+        <option value="smartwatch">Smartwatch</option>
+      </select>
+      <label for="maxPrice">Max Budget (₹)</label>
+      <input type="number" id="maxPrice" placeholder="e.g. 20000" min="0" />
+      <label for="minRating">Min Rating (1-5)</label>
+      <input type="number" id="minRating" placeholder="e.g. 4" min="1" max="5" step="0.1" />
+      <button onclick="getRecommendations()" id="recBtn">Get Recommendations</button>
+      <div class="result" id="recResult" aria-live="polite">Results will appear here...</div>
+    </div>
+
+    <div class="card">
+      <h2>📦 Inventory Alerts</h2>
+      <label for="threshold">Low Stock Threshold</label>
+      <input type="number" id="threshold" value="10" min="1" max="100" />
+      <button onclick="getAlerts()" id="invBtn">Check Alerts</button>
+      <div class="result" id="invResult" aria-live="polite">Alerts will appear here...</div>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <h2>💬 Customer Query Assistant</h2>
+      <label for="question">Ask a question</label>
+      <textarea id="question" rows="3" placeholder="e.g. Can I return a product after 20 days?" maxlength="500"></textarea>
+      <button onclick="askQuery()" id="queryBtn">Ask AI</button>
+      <div class="result" id="queryResult" aria-live="polite">AI response will appear here...</div>
+    </div>
+  </main>
+  <footer>ShopSense AI &copy; 2025 — Built with Google Gemini &amp; Antigravity for AMD Slingshot</footer>
+
+  <script>
+    async function checkHealth() {
+      try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        document.getElementById('statusDot').style.background = '#2ecc71';
+        document.getElementById('statusText').textContent = `API Online — v${d.version}`;
+      } catch {
+        document.getElementById('statusDot').style.background = '#e74c3c';
+        document.getElementById('statusText').textContent = 'API Offline';
+      }
+    }
+    checkHealth();
+
+    async function getRecommendations() {
+      const btn = document.getElementById('recBtn');
+      const result = document.getElementById('recResult');
+      btn.disabled = true;
+      result.textContent = 'Thinking...';
+      const preferences = {};
+      const cat = document.getElementById('category').value;
+      const price = document.getElementById('maxPrice').value;
+      const rating = document.getElementById('minRating').value;
+      if (cat) preferences.category = cat;
+      if (price) preferences.maxPrice = parseFloat(price);
+      if (rating) preferences.minRating = parseFloat(rating);
+      try {
+        const r = await fetch('/api/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ preferences })
+        });
+        const data = await r.json();
+        if (data.success) {
+          result.textContent = data.recommendations.map((p, i) =>
+            p.message ? p.message :
+            `${i+1}. ${p.name}\n   ₹${p.price.toLocaleString()} | ⭐ ${p.rating}\n   ${p.reason}`
+          ).join('\n\n');
+        } else {
+          result.textContent = 'Error: ' + data.error;
+        }
+      } catch {
+        result.textContent = 'Network error. Is the server running?';
+      }
+      btn.disabled = false;
+    }
+
+    async function getAlerts() {
+      const btn = document.getElementById('invBtn');
+      const result = document.getElementById('invResult');
+      btn.disabled = true;
+      result.textContent = 'Checking inventory...';
+      const threshold = document.getElementById('threshold').value;
+      try {
+        const r = await fetch(`/api/inventory/alerts?threshold=${threshold}`);
+        const data = await r.json();
+        if (data.success) {
+          if (data.alerts.length === 0) {
+            result.textContent = '✅ All products are well-stocked!';
+          } else {
+            result.innerHTML = data.alerts.map(a =>
+              `<span class="badge ${a.status}">${a.status}</span> ${a.name} — ${a.quantity} units left (Reorder: ${a.reorderQty})`
+            ).join('<br><br>');
+          }
+        } else {
+          result.textContent = 'Error: ' + data.error;
+        }
+      } catch {
+        result.textContent = 'Network error.';
+      }
+      btn.disabled = false;
+    }
+
+    async function askQuery() {
+      const btn = document.getElementById('queryBtn');
+      const result = document.getElementById('queryResult');
+      const q = document.getElementById('question').value.trim();
+      if (!q) { result.textContent = 'Please enter a question.'; return; }
+      btn.disabled = true;
+      result.textContent = 'AI is thinking...';
+      try {
+        const r = await fetch('/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q })
+        });
+        const data = await r.json();
+        result.textContent = data.success ? data.answer : 'Error: ' + data.error;
+      } catch {
+        result.textContent = 'Network error.';
+      }
+      btn.disabled = false;
+    }
+  </script>
+</body>
+</html>

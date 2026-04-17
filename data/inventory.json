@@ -1,0 +1,10 @@
+[
+  { "id": "P001", "name": "Samsung Galaxy M34", "quantity": 23, "warehouse": "Chennai" },
+  { "id": "P002", "name": "Redmi Note 13", "quantity": 3, "warehouse": "Chennai" },
+  { "id": "P003", "name": "boAt Rockerz 450", "quantity": 8, "warehouse": "Mumbai" },
+  { "id": "P004", "name": "Sony WH-1000XM5", "quantity": 2, "warehouse": "Delhi" },
+  { "id": "P005", "name": "Lenovo IdeaPad Slim 3", "quantity": 15, "warehouse": "Bangalore" },
+  { "id": "P006", "name": "HP Pavilion 15", "quantity": 0, "warehouse": "Chennai" },
+  { "id": "P007", "name": "Noise ColorFit Pro 4", "quantity": 7, "warehouse": "Mumbai" },
+  { "id": "P008", "name": "Apple Watch SE", "quantity": 4, "warehouse": "Delhi" }
+]

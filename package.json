@@ -1,0 +1,26 @@
+{
+  "name": "shopsense-ai",
+  "version": "1.0.0",
+  "description": "Intelligent Retail Assistant powered by Google Gemini and Antigravity Skills",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage"
+  },
+  "keywords": ["retail", "ai", "gemini", "recommendation", "inventory"],
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-rate-limit": "^7.3.1",
+    "googleapis": "^140.0.0",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^7.0.0"
+  }
+}

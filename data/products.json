@@ -1,0 +1,10 @@
+[
+  { "id": "P001", "name": "Samsung Galaxy M34", "category": "phone", "brand": "Samsung", "price": 18999, "rating": 4.3, "inStock": true, "specs": { "camera": "50MP", "battery": "6000mAh", "storage": "128GB" } },
+  { "id": "P002", "name": "Redmi Note 13", "category": "phone", "brand": "Xiaomi", "price": 14999, "rating": 4.2, "inStock": true, "specs": { "camera": "108MP", "battery": "5000mAh", "storage": "128GB" } },
+  { "id": "P003", "name": "boAt Rockerz 450", "category": "headphones", "brand": "boAt", "price": 1499, "rating": 4.1, "inStock": true, "specs": { "battery": "15hrs", "type": "over-ear", "wireless": true } },
+  { "id": "P004", "name": "Sony WH-1000XM5", "category": "headphones", "brand": "Sony", "price": 24990, "rating": 4.8, "inStock": true, "specs": { "battery": "30hrs", "type": "over-ear", "anc": true } },
+  { "id": "P005", "name": "Lenovo IdeaPad Slim 3", "category": "laptop", "brand": "Lenovo", "price": 42999, "rating": 4.0, "inStock": true, "specs": { "ram": "8GB", "storage": "512GB SSD", "display": "15.6 inch" } },
+  { "id": "P006", "name": "HP Pavilion 15", "category": "laptop", "brand": "HP", "price": 55999, "rating": 4.4, "inStock": false, "specs": { "ram": "16GB", "storage": "1TB SSD", "display": "15.6 inch" } },
+  { "id": "P007", "name": "Noise ColorFit Pro 4", "category": "smartwatch", "brand": "Noise", "price": 2499, "rating": 4.0, "inStock": true, "specs": { "battery": "7 days", "waterproof": true, "display": "AMOLED" } },
+  { "id": "P008", "name": "Apple Watch SE", "category": "smartwatch", "brand": "Apple", "price": 29900, "rating": 4.7, "inStock": true, "specs": { "battery": "18hrs", "waterproof": true, "display": "Retina LTPO" } }
+]

@@ -1,0 +1,11 @@
+{
+  "returnWindow": 30,
+  "refundWindow": 7,
+  "exchangeWindow": 15,
+  "conditions": "Products must be unused, in original packaging with all accessories",
+  "nonReturnable": ["earphones (opened)", "software licenses", "customized items"],
+  "shippingTime": "3-5 business days",
+  "freeShippingAbove": 499,
+  "supportEmail": "support@shopsense.ai",
+  "supportHours": "Mon-Sat, 9AM-6PM IST"
+}
